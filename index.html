@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prosta lista zadań zapisywana w przeglądarce.">
+    <title>Lista zadań</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app" aria-labelledby="app-title">
+      <header class="app__header">
+        <p class="app__eyebrow">Zaplanuj swój dzień</p>
+        <h1 id="app-title">Lista zadań</h1>
+        <p class="app__subtitle">Dodaj zadanie i oznacz je, gdy będzie gotowe.</p>
+      </header>
+
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">Treść nowego zadania</label>
+        <input
+          id="task-input"
+          name="task"
+          type="text"
+          maxlength="200"
+          placeholder="Co jest do zrobienia?"
+          autocomplete="off"
+          required
+        >
+        <button type="submit">Dodaj</button>
+      </form>
+
+      <div class="task-summary" aria-live="polite">
+        <span id="task-count">Brak zadań</span>
+        <button id="clear-completed" class="button-link" type="button" hidden>
+          Usuń wykonane
+        </button>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-label="Zadania"></ul>
+
+      <p id="empty-state" class="empty-state">
+        Lista jest pusta. Dodaj swoje pierwsze zadanie.
+      </p>
+    </main>
+
+    <template id="task-template">
+      <li class="task-item">
+        <label class="task-item__content">
+          <input class="task-item__checkbox" type="checkbox">
+          <span class="task-item__checkmark" aria-hidden="true"></span>
+          <span class="task-item__text"></span>
+        </label>
+        <button class="task-item__delete" type="button" aria-label="Usuń zadanie">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
